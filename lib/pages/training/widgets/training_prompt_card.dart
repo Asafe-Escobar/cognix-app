@@ -6,13 +6,17 @@ class TrainingPromptCard extends StatelessWidget {
     super.key,
     required this.surfaceContainer,
     required this.onSurface,
+    this.text,
   });
 
   final Color surfaceContainer;
   final Color onSurface;
+  final String? text;
 
   @override
   Widget build(BuildContext context) {
+    final content = text?.trim() ?? '';
+
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
@@ -20,8 +24,9 @@ class TrainingPromptCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(22),
       ),
       child: Text(
-        'Identifique o princípio fundamental que explica a amplitude de '
-        'probabilidade não nula dentro das regiões de barreira.',
+        content.isNotEmpty
+            ? content
+            : 'Leia o contexto acima e responda a questão.',
         style: GoogleFonts.manrope(
           color: onSurface,
           fontSize: 14.5,

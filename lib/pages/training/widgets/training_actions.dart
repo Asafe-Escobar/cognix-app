@@ -6,38 +6,52 @@ class TrainingPrimaryButton extends StatelessWidget {
     super.key,
     required this.label,
     required this.primary,
+    this.onPressed,
+    this.enabled = true,
   });
 
   final String label;
   final Color primary;
+  final VoidCallback? onPressed;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 14),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        gradient: LinearGradient(
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-          colors: [primary.withOpacity(0.75), primary],
-        ),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            label,
-            style: GoogleFonts.plusJakartaSans(
-              color: Colors.white,
-              fontSize: 12.5,
-              fontWeight: FontWeight.w700,
+    return GestureDetector(
+      onTap: enabled ? onPressed : null,
+      child: Opacity(
+        opacity: enabled ? 1.0 : 0.5,
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(vertical: 14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            gradient: LinearGradient(
+              begin: Alignment.centerLeft,
+              end: Alignment.centerRight,
+              colors: [primary.withValues(alpha: 0.75), primary],
             ),
           ),
-          const SizedBox(width: 6),
-          const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 16),
-        ],
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                label,
+                style: GoogleFonts.plusJakartaSans(
+                  color: Colors.white,
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(width: 6),
+              const Icon(
+                Icons.arrow_forward_rounded,
+                color: Colors.white,
+                size: 16,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -49,28 +63,33 @@ class TrainingGhostButton extends StatelessWidget {
     required this.label,
     required this.surfaceContainerHigh,
     required this.onSurfaceMuted,
+    this.onPressed,
   });
 
   final String label;
   final Color surfaceContainerHigh;
   final Color onSurfaceMuted;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 13),
-      decoration: BoxDecoration(
-        color: surfaceContainerHigh.withOpacity(0.35),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Center(
-        child: Text(
-          label,
-          style: GoogleFonts.plusJakartaSans(
-            color: onSurfaceMuted,
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
+    return GestureDetector(
+      onTap: onPressed,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 13),
+        decoration: BoxDecoration(
+          color: surfaceContainerHigh.withValues(alpha: 0.35),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Center(
+          child: Text(
+            label,
+            style: GoogleFonts.plusJakartaSans(
+              color: onSurfaceMuted,
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
       ),
