@@ -49,8 +49,11 @@ flutter run
 # Rodar em um dispositivo específico
 flutter run -d <device-id>
 
+# Rodar apontando para a API própria (necessário para o contador de tokens)
+flutter run --dart-define=API_BASE_URL=https://sua-api.exemplo.com
+
 # Build de release para Android
-flutter build apk --release
+flutter build apk --release --dart-define=API_BASE_URL=https://sua-api.exemplo.com
 ```
 
 ## Estrutura do projeto
